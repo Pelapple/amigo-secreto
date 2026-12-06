@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>🎁 Amigo secreto</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,system-ui,sans-serif;background:#0f3d2e;color:#fff;text-align:center}
+.c{padding:2rem;max-width:22rem}h1{font-size:1.5rem;font-weight:600}.n{font-size:2.6rem;font-weight:700;margin:.6rem 0;color:#ffd76a}
+button{background:#111;color:#fff;border:0;border-radius:999px;padding:1rem 2rem;font-size:1.1rem;margin-top:1rem}small{opacity:.7;display:block;margin-top:1.5rem}</style></head>
+<body><div class="c" id="c"></div><script>
+const K="vega-navidad";
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(s);let o='';for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^K.charCodeAt(i%K.length));return JSON.parse(decodeURIComponent(escape(o)))}
+const c=document.getElementById('c');
+try{const d=dec(location.hash.slice(1));
+c.innerHTML=`<h1>🎄 Hola ${d.g}</h1><p>Amigo secreto Vega 2026</p><button id="b">Ver a quién me tocó</button><small>Sólo tú deberías abrir este link 🤫</small>`;
+document.getElementById('b').onclick=()=>{c.innerHTML=`<h1>🎁 ${d.g}, tu amigo secreto es:</h1><div class="n">${d.t}</div><small>Shhh 🤫 no le cuentes a nadie</small>`};
+}catch(e){c.innerHTML='<h1>Link inválido</h1>'}
+</script></body></html>
